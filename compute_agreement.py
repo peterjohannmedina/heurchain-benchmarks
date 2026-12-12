@@ -103,7 +103,8 @@ def emit_for_category(cat, runs):
     print("|---|---|---:|---:|")
     for (la, va, _), (lb, vb, _) in itertools.combinations(runs, 2):
         agree, n_common = pairwise_agreement(va, vb)
-        print(f"| `{la}` | `{lb}` | {agree*100:.2f}% | {n_common} |")
+        agreement = f"{agree*100:.2f}%" if n_common else "N/A"
+        print(f"| `{la}` | `{lb}` | {agreement} | {n_common} |")
     # All-N agreement (if 3+ runs)
     if len(runs) >= 3:
         labels = [r[0] for r in runs]
